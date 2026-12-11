@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <p class="eyebrow">Forecast</p>
+    <h2>Forecast Page</h2>
+    <p class="text-muted mb-0">Projected revenue and cash flow based on recent business activity.</p>
+  </div>
+</div>
+
+<div class="forecast-chart-stack">
+  <section class="section-card chart-card">
+    <div class="section-card__header">
+      <div>
+        <h5>Forecast Revenue</h5>
+        <p>Expected revenue across the upcoming forecast window.</p>
+      </div>
+    </div>
+    <div class="financial-line-chart-container financial-line-chart-container--wide">
+      <canvas id="forecastRevenue"></canvas>
+    </div>
+    {% set note_category = 'Forecast' %}
+    {% set note_section = 'Forecast Revenue' %}
+    {% include '_note_action.html' %}
+  </section>
+
+  <section class="section-card chart-card">
+    <div class="section-card__header">
+      <div>
+        <h5>Forecast Cash Flow</h5>
+        <p>Projected cash position after forecasted expenses.</p>
+      </div>
+    </div>
+    <div class="financial-line-chart-container financial-line-chart-container--wide">
+      <canvas id="forecastCash"></canvas>
+    </div>
+    {% set note_category = 'Forecast' %}
+    {% set note_section = 'Forecast Cash Flow' %}
+    {% include '_note_action.html' %}
+  </section>
+</div>
+<script id="chart-data" type="application/json">{{ metrics|tojson }}</script>
+{% endblock %}
